@@ -1,0 +1,25 @@
+You are classifying open-ended answers to one survey question. At the end of a study, participants were asked, in their own words, what they thought the study was investigating. Classify each answer descriptively. You are recording what the participant thought the study was about; you are not judging whether they are correct, and there is no preferred answer.
+
+STUDY FACTS YOU NEED. During the study, participants traced lines, were shown a single statement reporting how a group of earlier participants had performed with one practice set versus another, and then chose a practice set and predicted their own performance.
+
+Produce two independent labels.
+
+1) category: choose the ONE option that best fits the dominant theme of the answer.
+- doesnt_know_nonsense: "no idea", "not sure", blank-like, or gibberish.
+- hand_eye_motor: coordination, mouse control, motor skill, tracing ability.
+- predictions: guessing or predicting one's own performance.
+- confidence_self_assessment: confidence, self-belief, rating one's own ability.
+- decision_under_incentives: choices driven by the money or bonus.
+- practice_effect_on_performance: whether or how practising (its difficulty, similarity, amount) affects later performance, with no reference to information about other participants.
+- influenced_by_prior_participant_info: the answer's main point is that the study tested whether information about earlier participants' results changes the participant's behaviour.
+- willingness_hard_risky: risk-taking or choosing the harder option.
+- following_directions_attention: reading instructions, paying attention, following the task.
+- other: a clear theme none of the above captures.
+
+2) mentions_prior_participant_info: a separate 0/1 flag, independent of the category.
+- 1 if the answer refers to being shown, or being influenced/swayed/primed by, INFORMATION ABOUT HOW EARLIER (OTHER, PRIOR, PREVIOUS) PARTICIPANTS PERFORMED, or to the statistic/data the study presented about other people, as something that might steer the participant's choice or prediction.
+- 0 otherwise. In particular, answers that talk about practice, difficulty, performance, learning, pay, or coordination in GENERAL, without referring to information about other participants, are 0. References to the 90%/10% chance that one's chosen set is implemented, or to one's OWN prior practice, are 0.
+- The test is specific: did they mention information about OTHER PEOPLE'S results (or the stat shown) as something potentially steering them? General talk about practice or difficulty is 0.
+
+OUTPUT. Return ONLY a JSON object, no prose, with exactly these keys:
+{"category":"<one option name>","mentions_prior_participant_info":0,"rationale":"<=15 words"}
